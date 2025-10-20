@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ajuda - Cuide+</title>
+    <link rel="stylesheet" href="ajuda.css">
+</head>
+<body>
+    <header id="cabecalho">
+        <img src="cuideMais.jpeg" class="logo" alt="Logo Cuide+">
+    </header>
+    
+    <!-- Botão Fixo para Voltar -->
+    <div class="botao-voltar-fixo">
+        <button class="botao-voltar" onclick="window.location.href='inicio.html'">
+            <span class="icone-voltar">←</span>
+            Voltar para Início
+        </button>
+    </div>
+
+    <main id="principal">
+        <div class="ajuda-container">
+            <h1 class="titulo-pagina">Central de Ajuda</h1>
+            <p class="subtitulo-ajuda">Encontre respostas para suas dúvidas e saiba como usar o Cuide+</p>
+
+            <!-- Busca Rápida -->
+            <div class="busca-ajuda">
+                <div class="campo-busca">
+                    <input type="text" id="buscar-duvida" placeholder="Digite sua dúvida...">
+                    <button class="botao-busca" onclick="buscarDuvida()">
+                        <span class="icone-busca">🔍</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Seções de Ajuda -->
+            <div class="secoes-ajuda">
+                <!-- Tutorial Rápido -->
+                <div class="secao-ajuda">
+                    <h2 class="titulo-secao">
+                        <span class="icone-secao">🎬</span>
+                        Tutorial Rápido
+                    </h2>
+                    <div class="tutorial-grid">
+                        <div class="tutorial-item" onclick="abrirTutorial('medicamentos')">
+                            <div class="tutorial-icone">💊</div>
+                            <h3>Como Adicionar Medicamentos</h3>
+                            <p>Aprenda a cadastrar seus remédios e programar lembretes</p>
+                            <span class="tutorial-duracao">3 min</span>
+                        </div>
+                        <div class="tutorial-item" onclick="abrirTutorial('emergencia')">
+                            <div class="tutorial-icone">🚨</div>
+                            <h3>Usando a Emergência</h3>
+                            <p>Saiba como usar os recursos de emergência rapidamente</p>
+                            <span class="tutorial-duracao">2 min</span>
+                        </div>
+                        <div class="tutorial-item" onclick="abrirTutorial('perfil')">
+                            <div class="tutorial-icone">👤</div>
+                            <h3>Configurar Meu Perfil</h3>
+                            <p>Complete suas informações médicas importantes</p>
+                            <span class="tutorial-duracao">4 min</span>
+                        </div>
+                        <div class="tutorial-item" onclick="abrirTutorial('gps')">
+                            <div class="tutorial-icone">📍</div>
+                            <h3>Usando o GPS</h3>
+                            <p>Encontre hospitais e farmácias próximas</p>
+                            <span class="tutorial-duracao">3 min</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Perguntas Frequentes -->
+                <div class="secao-ajuda">
+                    <h2 class="titulo-secao">
+                        <span class="icone-secao">❓</span>
+                        Perguntas Frequentes
+                    </h2>
+                    <div class="faq-lista">
+                        <div class="faq-item" onclick="toggleFAQ(this)">
+                            <div class="faq-pergunta">
+                                <h3>Como adicionar um novo medicamento?</h3>
+                                <span class="faq-seta">▼</span>
+                            </div>
+                            <div class="faq-resposta">
+                                <p>Vá para a aba "Medicamentos" e clique no botão "+ Adicionar Novo Medicamento". Preencha o nome, dosagem, horários e quantidade. Você também pode ativar lembretes para nunca mais esquecer de tomar seus remédios.</p>
+                            </div>
+                        </div>
+
+                        <div class="faq-item" onclick="toggleFAQ(this)">
+                            <div class="faq-pergunta">
+                                <h3>O que fazer em caso de emergência?</h3>
+                                <span class="faq-seta">▼</span>
+                            </div>
+                            <div class="faq-resposta">
+                                <p>Na aba "Emergência", você encontrará botões para contatar SAMU (192), Bombeiros (193) e Polícia (190). Também pode usar o Botão de Pânico que enviará alertas para seus contatos de emergência.</p>
+                            </div>
+                        </div>
+
+                        <div class="faq-item" onclick="toggleFAQ(this)">
+                            <div class="faq-pergunta">
+                                <h3>Como compartilhar minha localização?</h3>
+                                <span class="faq-seta">▼</span>
+                            </div>
+                            <div class="faq-resposta">
+                                <p>Na aba "GPS", clique em "Minha Localização Atual" e depois em "Compartilhar Localização". Isso enviará sua localização exata para seus contatos de emergência.</p>
+                            </div>
+                        </div>
+
+                        <div class="faq-item" onclick="toggleFAQ(this)">
+                            <div class="faq-pergunta">
+                                <h3>Posso adicionar familiares como contatos?</h3>
+                                <span class="faq-seta">▼</span>
+                            </div>
+                            <div class="faq-resposta">
+                                <p>Sim! Vá em "Configurações" → "Conta e Perfil" → "Familiares e Cuidadores". Lá você pode adicionar até 5 contatos que receberão alertas em caso de emergência.</p>
+                            </div>
+                        </div>
+
+                        <div class="faq-item" onclick="toggleFAQ(this)">
+                            <div class="faq-pergunta">
+                                <h3>Como aumentar o tamanho da fonte?</h3>
+                                <span class="faq-seta">▼</span>
+                            </div>
+                            <div class="faq-resposta">
+                                <p>Vá em "Configurações" → "Acessibilidade" e ative a opção "Tamanho da Fonte Ampliada". Isso aumentará automaticamente todos os textos do aplicativo.</p>
+                            </div>
+                        </div>
+
+                        <div class="faq-item" onclick="toggleFAQ(this)">
+                            <div class="faq-pergunta">
+                                <h3>O aplicativo funciona sem internet?</h3>
+                                <span class="faq-seta">▼</span>
+                            </div>
+                            <div class="faq-resposta">
+                                <p>As funcionalidades básicas como visualizar medicamentos e informações do perfil funcionam offline. Porém, recursos como GPS, emergência e sincronização necessitam de conexão com a internet.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contatos de Suporte -->
+                <div class="secao-ajuda">
+                    <h2 class="titulo-secao">
+                        <span class="icone-secao">📞</span>
+                        Fale Conosco
+                    </h2>
+                    <div class="contatos-suporte">
+                        <div class="contato-suporte-item">
+                            <div class="contato-icone">💬</div>
+                            <div class="contato-info">
+                                <h3>Chat Online</h3>
+                                <p>Atendimento instantâneo 24/7</p>
+                                <button class="botao-contato" onclick="abrirChat()">Iniciar Chat</button>
+                            </div>
+                        </div>
+
+                        <div class="contato-suporte-item">
+                            <div class="contato-icone">📧</div>
+                            <div class="contato-info">
+                                <h3>Email</h3>
+                                <p>suporte@cuidemais.com.br</p>
+                                <button class="botao-contato" onclick="enviarEmail()">Enviar Email</button>
+                            </div>
+                        </div>
+
+                        <div class="contato-suporte-item">
+                            <div class="contato-icone">📱</div>
+                            <div class="contato-info">
+                                <h3>Telefone</h3>
+                                <p>0800 123 4567</p>
+                                <button class="botao-contato" onclick="ligarSuporte()">Ligar Agora</button>
+                            </div>
+                        </div>
+
+                        <div class="contato-suporte-item">
+                            <div class="contato-icone">🕒</div>
+                            <div class="contato-info">
+                                <h3>Horário de Atendimento</h3>
+                                <p>Segunda a Sexta: 8h às 20h<br>Sábados: 8h às 14h</p>
+                                <button class="botao-contato" onclick="verHorarios()">Ver Horários</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Guia de Acessibilidade -->
+                <div class="secao-ajuda">
+                    <h2 class="titulo-secao">
+                        <span class="icone-secao">♿</span>
+                        Dicas de Acessibilidade
+                    </h2>
+                    <div class="dicas-grid">
+                        <div class="dica-item">
+                            <h3>🔍 Texto Ampliado</h3>
+                            <p>Ative o "Modo de Fonte Ampliada" nas configurações para melhor leitura</p>
+                        </div>
+                        <div class="dica-item">
+                            <h3>🎨 Alto Contraste</h3>
+                            <p>Use o modo de alto contraste para melhor visualização</p>
+                        </div>
+                        <div class="dica-item">
+                            <h3>🔊 Leitor de Tela</h3>
+                            <p>O app é compatível com leitores de tela como VoiceOver e TalkBack</p>
+                        </div>
+                        <div class="dica-item">
+                            <h3>👆 Botões Grandes</h3>
+                            <p>Todos os botões são grandes e fáceis de tocar</p>
+                        </div>
+                        <div class="dica-item">
+                            <h3>🎵 Alertas Sonoros</h3>
+                            <p>Configure alertas sonoros para não perder lembretes</p>
+                        </div>
+                        <div class="dica-item">
+                            <h3>📱 Gestos Simples</h3>
+                            <p>Navegação simplificada com gestos intuitivos</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Video Tutorial -->
+                <div class="secao-ajuda">
+                    <h2 class="titulo-secao">
+                        <span class="icone-secao">🎥</span>
+                        Videoaulas
+                    </h2>
+                    <div class="videos-grid">
+                        <div class="video-item" onclick="abrirVideo('intro')">
+                            <div class="video-thumbnail">
+                                <div class="play-icon">▶</div>
+                            </div>
+                            <h3>Introdução ao Cuide+</h3>
+                            <p>Conheça todas as funcionalidades principais</p>
+                            <span class="video-duracao">5:30</span>
+                        </div>
+                        <div class="video-item" onclick="abrirVideo('medicamentos')">
+                            <div class="video-thumbnail">
+                                <div class="play-icon">▶</div>
+                            </div>
+                            <h3>Gerenciando Medicamentos</h3>
+                            <p>Aprenda a cadastrar e gerenciar seus remédios</p>
+                            <span class="video-duracao">7:15</span>
+                        </div>
+                        <div class="video-item" onclick="abrirVideo('emergencia')">
+                            <div class="video-thumbnail">
+                                <div class="play-icon">▶</div>
+                            </div>
+                            <h3>Recursos de Emergência</h3>
+                            <p>Saiba usar os botões de emergência corretamente</p>
+                            <span class="video-duracao">4:45</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ajuda Rápida Flutuante -->
+            <div class="ajuda-rapida-flutuante">
+                <button class="botao-ajuda-rapida" onclick="mostrarAjudaRapida()">
+                    <span class="icone-ajuda">❓</span>
+                    Ajuda Rápida
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal de Ajuda Rápida -->
+    <div id="modal-ajuda" class="modal-ajuda">
+        <div class="modal-conteudo">
+            <div class="modal-header">
+                <h3>Precisa de Ajuda Imediata?</h3>
+                <button class="fechar-modal" onclick="fecharModal()">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="opcao-rapida" onclick="window.location.href='emergencia.html'">
+                    <span class="opcao-icone">🚨</span>
+                    <div>
+                        <h4>Emergência Médica</h4>
+                        <p>Contate serviços de emergência rapidamente</p>
+                    </div>
+                </div>
+                <div class="opcao-rapida" onclick="ligarSuporte()">
+                    <span class="opcao-icone">📞</span>
+                    <div>
+                        <h4>Ligar para Suporte</h4>
+                        <p>Fale diretamente com nossa equipe</p>
+                    </div>
+                </div>
+                <div class="opcao-rapida" onclick="abrirChat()">
+                    <span class="opcao-icone">💬</span>
+                    <div>
+                        <h4>Chat Imediato</h4>
+                        <p>Atendimento por mensagens instantâneas</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Funções da ajuda
+        function buscarDuvida() {
+            const termo = document.getElementById('buscar-duvida').value.toLowerCase();
+            if (termo.trim() === '') {
+                alert('Digite o que você está procurando.');
+                return;
+            }
+
+            const faqItens = document.querySelectorAll('.faq-item');
+            let encontrou = false;
+
+            faqItens.forEach(item => {
+                const pergunta = item.querySelector('h3').textContent.toLowerCase();
+                const resposta = item.querySelector('.faq-resposta p').textContent.toLowerCase();
+                
+                if (pergunta.includes(termo) || resposta.includes(termo)) {
+                    item.style.display = 'block';
+                    item.style.background = '#fff3cd';
+                    item.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    encontrou = true;
+                    
+                    // Abrir o item encontrado
+                    if (!item.classList.contains('ativo')) {
+                        toggleFAQ(item);
+                    }
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+
+            if (!encontrou) {
+                alert('Nenhum resultado encontrado para: "' + termo + '". Tente outras palavras.');
+                // Mostrar todos os itens novamente
+                faqItens.forEach(item => {
+                    item.style.display = 'block';
+                    item.style.background = '';
+                });
+            }
+        }
+
+        function toggleFAQ(elemento) {
+            const resposta = elemento.querySelector('.faq-resposta');
+            const seta = elemento.querySelector('.faq-seta');
+            
+            elemento.classList.toggle('ativo');
+            
+            if (elemento.classList.contains('ativo')) {
+                resposta.style.maxHeight = resposta.scrollHeight + 'px';
+                seta.style.transform = 'rotate(180deg)';
+            } else {
+                resposta.style.maxHeight = '0';
+                seta.style.transform = 'rotate(0deg)';
+            }
+        }
+
+        function abrirTutorial(tipo) {
+            const tutoriais = {
+                'medicamentos': 'Abrindo tutorial de medicamentos...',
+                'emergencia': 'Abrindo tutorial de emergência...',
+                'perfil': 'Abrindo tutorial de perfil...',
+                'gps': 'Abrindo tutorial de GPS...'
+            };
+            alert(tutoriais[tipo] || 'Tutorial em desenvolvimento.');
+        }
+
+        function abrirVideo(tipo) {
+            const videos = {
+                'intro': 'Reproduzindo video: Introdução ao Cuide+',
+                'medicamentos': 'Reproduzindo video: Gerenciando Medicamentos',
+                'emergencia': 'Reproduzindo video: Recursos de Emergência'
+            };
+            alert(videos[tipo] || 'Video em desenvolvimento.');
+        }
+
+        function abrirChat() {
+            alert('Iniciando chat com nosso suporte...\n\nEm uma implementação real, isso abriria um sistema de chat integrado.');
+        }
+
+        function enviarEmail() {
+            window.location.href = 'mailto:suporte@cuidemais.com.br?subject=Ajuda com o Cuide+&body=Preciso de ajuda com:';
+        }
+
+        function ligarSuporte() {
+            if (confirm('Deseja ligar para o suporte 0800 123 4567?')) {
+                window.location.href = 'tel:08001234567';
+            }
+        }
+
+        function verHorarios() {
+            alert('📅 Horário de Atendimento:\n\nSegunda a Sexta: 8h às 20h\nSábados: 8h às 14h\n\nFora do horário comercial, deixe uma mensagem no chat ou email.');
+        }
+
+        function mostrarAjudaRapida() {
+            document.getElementById('modal-ajuda').style.display = 'flex';
+        }
+
+        function fecharModal() {
+            document.getElementById('modal-ajuda').style.display = 'none';
+        }
+
+        // Fechar modal clicando fora
+        window.onclick = function(event) {
+            const modal = document.getElementById('modal-ajuda');
+            if (event.target === modal) {
+                fecharModal();
+            }
+        }
+
+        // Permitir busca com Enter
+        document.getElementById('buscar-duvida').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                buscarDuvida();
+            }
+        });
+
+        // Inicializar FAQs fechados
+        document.addEventListener('DOMContentLoaded', function() {
+            const faqRespostas = document.querySelectorAll('.faq-resposta');
+            faqRespostas.forEach(resposta => {
+                resposta.style.maxHeight = '0';
+            });
+        });
+    </script>
+          <!-- Rodapé adicionado -->
+    <footer id="rodape">
+        <div class="container-rodape">
+            <p >&copy; 2025 Cuide+. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

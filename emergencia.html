@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emergência - Cuide+</title>
+    <link rel="stylesheet" href="emergencia.css">
+</head>
+<body>
+    <header id="cabecalho">
+        <img src="cuideMais.jpeg" class="logo" alt="Logo Cuide+">
+    </header>
+    
+        <!-- Botão Fixo para Voltar -->
+    <div class="botao-voltar-fixo">
+        <button class="botao-voltar" onclick="window.location.href='inicio.html'">
+            <span class="icone-voltar">←</span>
+            Voltar para Início
+        </button>
+    </div>
+
+    <main id="principal">
+        <div class="emergencia-container">
+            <!-- Alerta de Emergência -->
+            <div class="alerta-emergencia">
+                <div class="alerta-icon">🚨</div>
+                <h1 class="titulo-emergencia">EMERGÊNCIA</h1>
+                <p class="subtitulo-emergencia">Ajuda rápida quando você mais precisa</p>
+            </div>
+
+            <!-- Botões de Ação Rápida -->
+            <div class="botoes-emergencia">
+                <button class="botao-emergencia botao-samu" onclick="ligarEmergencia('983536012')"><!--neste numero que liga para a pessoa no zap -->
+                    <span class="icone-emergencia">🚑</span>
+                    <span class="texto-emergencia">SAMU</span>
+                    <span class="numero-emergencia">192</span>
+                    <span class="descricao-emergencia">Serviço de Atendimento Móvel de Urgência</span>
+                </button>
+
+                <button class="botao-emergencia botao-bombeiros" onclick="ligarEmergencia('193')">
+                    <span class="icone-emergencia">🚒</span>
+                    <span class="texto-emergencia">BOMBEIROS</span>
+                    <span class="numero-emergencia">193</span>
+                    <span class="descricao-emergencia">Emergências e resgates</span>
+                </button>
+
+                <button class="botao-emergencia botao-policia" onclick="ligarEmergencia('190')">
+                    <span class="icone-emergencia">👮</span>
+                    <span class="texto-emergencia">POLÍCIA</span>
+                    <span class="numero-emergencia">190</span>
+                    <span class="descricao-emergencia">Polícia Militar - Emergências</span>
+                </button>
+
+                <button class="botao-emergencia botao-contato-emergencia" onclick="mostrarContatos()">
+                    <span class="icone-emergencia">📞</span>
+                    <span class="texto-emergencia">CONTATOS DE EMERGÊNCIA</span>
+                    <span class="descricao-emergencia">Familiares e médicos</span>
+                </button>
+            </div>
+
+            <!-- Informações Médicas de Emergência -->
+            <div class="secao-emergencia">
+                <h2 class="titulo-secao">
+                    <span class="icone-secao">💊</span>
+                    Minhas Informações Médicas
+                </h2>
+                <div class="info-medica-grid">
+                    <div class="info-medica-item">
+                        <h3>Alergias</h3>
+                        <p>Penicilina, Dipirona</p>
+                    </div>
+                    <div class="info-medica-item">
+                        <h3>Condições Médicas</h3>
+                        <p>Hipertensão, Diabetes Tipo 2</p>
+                    </div>
+                    <div class="info-medica-item">
+                        <h3>Medicamentos em Uso</h3>
+                        <p>Losartana, Metformina, Sinvastatina</p>
+                    </div>
+                    <div class="info-medica-item">
+                        <h3>Tipo Sanguíneo</h3>
+                        <p>O+</p>
+                    </div>
+                    <div class="info-medica-item">
+                        <h3>Contato de Emergência</h3>
+                        <p>João Silva - (11) 99999-8888</p>
+                    </div>
+                    <div class="info-medica-item">
+                        <h3>Médico Responsável</h3>
+                        <p>Dr. Carlos Santos - (11) 3333-4444</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Guia de Primeiros Socorros -->
+            <div class="secao-emergencia">
+                <h2 class="titulo-secao">
+                    <span class="icone-secao">🆘</span>
+                    Guia Rápido de Primeiros Socorros
+                </h2>
+                <div class="primeiros-socorros-grid">
+                    <div class="socorro-item" onclick="mostrarInstrucoes('parada-cardíaca')">
+                        <span class="socorro-icone">❤️</span>
+                        <span class="socorro-titulo">Parada Cardíaca</span>
+                        <span class="socorro-seta">▶</span>
+                    </div>
+                    <div class="socorro-item" onclick="mostrarInstrucoes('engasgo')">
+                        <span class="socorro-icone">😮</span>
+                        <span class="socorro-titulo">Engasgo</span>
+                        <span class="socorro-seta">▶</span>
+                    </div>
+                    <div class="socorro-item" onclick="mostrarInstrucoes('queda')">
+                        <span class="socorro-icone">⚠️</span>
+                        <span class="socorro-titulo">Queda e Fraturas</span>
+                        <span class="socorro-seta">▶</span>
+                    </div>
+                    <div class="socorro-item" onclick="mostrarInstrucoes('pressao-alta')">
+                        <span class="socorro-icone">🩸</span>
+                        <span class="socorro-titulo">Pressão Alta</span>
+                        <span class="socorro-seta">▶</span>
+                    </div>
+                    <div class="socorro-item" onclick="mostrarInstrucoes('glicemia')">
+                        <span class="socorro-icone">🩸</span>
+                        <span class="socorro-titulo">Glicemia Baixa</span>
+                        <span class="socorro-seta">▶</span>
+                    </div>
+                    <div class="socorro-item" onclick="mostrarInstrucoes('queimadura')">
+                        <span class="socorro-icone">🔥</span>
+                        <span class="socorro-titulo">Queimaduras</span>
+                        <span class="socorro-seta">▶</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Instruções de Emergência (inicialmente ocultas) -->
+            <div id="instrucoes-socorro" class="instrucoes-container" style="display: none;">
+                <div class="instrucoes-header">
+                    <h3 id="titulo-instrucoes">Instruções de Primeiros Socorros</h3>
+                    <button class="botao-fechar" onclick="fecharInstrucoes()">✕</button>
+                </div>
+                <div id="conteudo-instrucoes" class="instrucoes-conteudo">
+                    <!-- O conteúdo será preenchido via JavaScript -->
+                </div>
+            </div>
+
+            <!-- Localização e Compartilhamento -->
+            <div class="secao-emergencia">
+                <h2 class="titulo-secao">
+                    <span class="icone-secao">📍</span>
+                    Localização e Ajuda
+                </h2>
+                <div class="acoes-localizacao">
+                    <button class="botao-acao" onclick="compartilharLocalizacao()">
+                        <span class="icone-acao">📍</span>
+                        Compartilhar Minha Localização
+                    </button>
+                    <button class="botao-acao" onclick="enviarAlerta()">
+                        <span class="icone-acao">📢</span>
+                        Enviar Alerta para Contatos
+                    </button>
+                    <button class="botao-acao" onclick="mostrarHospitais()">
+                        <span class="icone-acao">🏥</span>
+                        Hospitais Próximos
+                    </button>
+                </div>
+            </div>
+
+            <!-- Contatos de Emergência (inicialmente ocultos) -->
+            <div id="contatos-emergencia" class="contatos-container" style="display: none;">
+                <h3 class="titulo-contatos">Meus Contatos de Emergência</h3>
+                <div class="lista-contatos">
+                    <div class="contato-item">
+                        <div class="contato-info">
+                            <h4>João Silva (Filho)</h4>
+                            <p>Responsável principal</p>
+                        </div>
+                        <div class="contato-acoes">
+                            <button class="botao-contato ligar" onclick="ligarContato('+5511999998888')">📞</button>
+                            <button class="botao-contato mensagem" onclick="enviarMensagem('+5511999998888')">💬</button>
+                        </div>
+                    </div>
+                    <div class="contato-item">
+                        <div class="contato-info">
+                            <h4>Maria Santos (Filha)</h4>
+                            <p>Contato secundário</p>
+                        </div>
+                        <div class="contato-acoes">
+                            <button class="botao-contato ligar" onclick="ligarContato('+5511999997777')">📞</button>
+                            <button class="botao-contato mensagem" onclick="enviarMensagem('+5511999997777')">💬</button>
+                        </div>
+                    </div>
+                    <div class="contato-item">
+                        <div class="contato-info">
+                            <h4>Dr. Carlos Santos</h4>
+                            <p>Cardiologista</p>
+                        </div>
+                        <div class="contato-acoes">
+                            <button class="botao-contato ligar" onclick="ligarContato('+551133334444')">📞</button>
+                            <button class="botao-contato mensagem" onclick="enviarMensagem('+551133334444')">💬</button>
+                        </div>
+                    </div>
+                </div>
+                <button class="botao-fechar-contatos" onclick="fecharContatos()">Fechar</button>
+            </div>
+
+            <!-- Botão de Pânico -->
+            <div class="panico-container">
+                <button class="botao-panico" onclick="ativarModoPanico()">
+                    <span class="icone-panico">🚨</span>
+                    <span class="texto-panico">BOTÃO DE PÂNICO</span>
+                    <span class="descricao-panico">Toque prolongado para ativar</span>
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Funções de emergência
+        function ligarEmergencia(numero) {
+            if (confirm(`Deseja ligar para ${numero}?`)) {
+                window.location.href = `tel:${numero}`;
+            }
+        }
+
+        function ligarContato(numero) {
+            window.location.href = `tel:${numero}`;
+        }
+
+        function enviarMensagem(numero) {
+            const mensagem = encodeURIComponent("Preciso de ajuda! Esta é uma mensagem de emergência do Cuide+.");
+            window.location.href = `https://wa.me/${numero}?text=${mensagem}`;
+        }
+
+        function mostrarContatos() {
+            document.getElementById('contatos-emergencia').style.display = 'block';
+        }
+
+        function fecharContatos() {
+            document.getElementById('contatos-emergencia').style.display = 'none';
+        }
+
+        function mostrarInstrucoes(tipo) {
+            const instrucoes = {
+                'parada-cardíaca': `
+                    <h4>Parada Cardíaca - O que fazer:</h4>
+                    <ol>
+                        <li>Verifique se a pessoa está consciente</li>
+                        <li>Chame imediatamente o SAMU (192)</li>
+                        <li>Inicie massagem cardíaca:
+                            <ul>
+                                <li>Posicione as mãos no centro do peito</li>
+                                <li>Comprima 5-6 cm de profundidade</li>
+                                <li>Mantenha ritmo de 100-120 compressões por minuto</li>
+                            </ul>
+                        </li>
+                        <li>Se disponível, use o DEA seguindo as instruções sonoras</li>
+                    </ol>
+                `,
+                'engasgo': `
+                    <h4>Engasgo - Manobra de Heimlich:</h4>
+                    <ol>
+                        <li>Posicione-se atrás da pessoa</li>
+                        <li>Abrace a pessoa pela cintura</li>
+                        <li>Faça um punho e posicione acima do umbigo</li>
+                        <li>Puxe para dentro e para cima com força</li>
+                        <li>Repita até que o objeto seja expelido</li>
+                        <li>Se a pessoa desmaiar, chame o SAMU (192) imediatamente</li>
+                    </ol>
+                `,
+                'queda': `
+                    <h4>Queda e Fraturas - O que fazer:</h4>
+                    <ol>
+                        <li>Não mova a pessoa sem necessidade</li>
+                        <li>Verifique se há sangramento e controle com pano limpo</li>
+                        <li>Imobilize a área afetada com talas ou panos</li>
+                        <li>Aplique compressa fria no local (não diretamente na pele)</li>
+                        <li>Chame o SAMU (192) ou leve ao hospital</li>
+                        <li>Mantenha a pessoa aquecida e calma</li>
+                    </ol>
+                `,
+                'pressao-alta': `
+                    <h4>Crise de Pressão Alta - O que fazer:</h4>
+                    <ol>
+                        <li>Ajude a pessoa a sentar-se ou deitar-se</li>
+                        <li>Mantenha o ambiente calmo e arejado</li>
+                        <li>Verifique se tomou a medicação habitual</li>
+                        <li>Não ofereça comida ou bebida</li>
+                        <li>Se houver dor no peito, falta de ar ou visão turva, chame o SAMU (192)</li>
+                        <li>Acompanhe os sintomas e horários</li>
+                    </ol>
+                `,
+                'glicemia': `
+                    <h4>Glicemia Baixa (Hipoglicemia) - O que fazer:</h4>
+                    <ol>
+                        <li>Se consciente, ofereça:
+                            <ul>
+                                <li>1 copo de suco de laranja</li>
+                                <li>2 colheres de açúcar em água</li>
+                                <li>1 colher de mel</li>
+                            </ul>
+                        </li>
+                        <li>Espere 15 minutos e verifique novamente</li>
+                        <li>Se melhorar, ofereça um lanche leve</li>
+                        <li>Se inconsciente, NÃO dê nada pela boca</li>
+                        <li>Chame o SAMU (192) imediatamente</li>
+                        <li>Se disponível, administre glucagon</li>
+                    </ol>
+                `,
+                'queimadura': `
+                    <h4>Queimaduras - O que fazer:</h4>
+                    <ol>
+                        <li>Resfrie a área com água corrente por 10-15 minutos</li>
+                        <li>Não use gelo diretamente na pele</li>
+                        <li>Não estoure as bolhas</li>
+                        <li>Cubra com pano limpo e úmido</li>
+                        <li>Não aplique pomadas, manteiga ou outras substâncias</li>
+                        <li>Para queimaduras graves, chame o SAMU (192)</li>
+                    </ol>
+                `
+            };
+
+            document.getElementById('titulo-instrucoes').textContent = 'Instruções de Primeiros Socorros';
+            document.getElementById('conteudo-instrucoes').innerHTML = instrucoes[tipo];
+            document.getElementById('instrucoes-socorro').style.display = 'block';
+        }
+
+        function fecharInstrucoes() {
+            document.getElementById('instrucoes-socorro').style.display = 'none';
+        }
+
+        function compartilharLocalizacao() {
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(function(position) {
+                    const lat = position.coords.latitude;
+                    const lng = position.coords.longitude;
+                    const mensagem = `Minha localização de emergência: https://maps.google.com/?q=${lat},${lng}`;
+                    
+                    if (navigator.share) {
+                        navigator.share({
+                            title: 'Localização de Emergência - Cuide+',
+                            text: mensagem
+                        });
+                    } else {
+                        alert(`Localização: ${lat}, ${lng}\n\nCopie esta mensagem para compartilhar:`);
+                    }
+                });
+            } else {
+                alert('Geolocalização não suportada neste dispositivo.');
+            }
+        }
+
+        function enviarAlerta() {
+            const mensagem = "🚨 ALERTA DE EMERGÊNCIA 🚨\n\nPreciso de ajuda urgente!\nEsta é uma mensagem automática do Cuide+.";
+            
+            if (confirm('Enviar alerta para todos os contatos de emergência?')) {
+                // Simulação de envio para múltiplos contatos
+                alert('Alerta enviado para seus contatos de emergência!');
+            }
+        }
+
+        function mostrarHospitais() {
+            alert('Abrindo mapa com hospitais próximos...\n\nEm uma implementação real, isso abriria o Google Maps com a localização dos hospitais mais próximos.');
+        }
+
+        function ativarModoPanico() {
+            if (confirm('ATENÇÃO: Isso enviará alertas para todos os seus contatos e serviços de emergência. Confirmar?')) {
+                // Simulação do modo pânico
+                document.body.style.backgroundColor = '#ff0000';
+                document.body.style.color = '#ffffff';
+                
+                setTimeout(() => {
+                    alert('🚨 ALERTA DE PÂNICO ATIVADO 🚨\n\nSeus contatos e serviços de emergência foram notificados.\nAjuda está a caminho!');
+                    
+                    // Reverter cores após alguns segundos
+                    setTimeout(() => {
+                        document.body.style.backgroundColor = '';
+                        document.body.style.color = '';
+                    }, 5000);
+                    
+                }, 1000);
+            }
+        }
+
+        // Timer para voltar à tela inicial após inatividade (segurança)
+        let tempoInatividade;
+        function resetarTimer() {
+            clearTimeout(tempoInatividade);
+            tempoInatividade = setTimeout(() => {
+                if (confirm('Deseja voltar para a tela inicial por segurança?')) {
+                    window.location.href = 'index.html';
+                }
+            }, 300000); // 5 minutos
+        }
+
+        document.addEventListener('mousemove', resetarTimer);
+        document.addEventListener('keypress', resetarTimer);
+        document.addEventListener('touchstart', resetarTimer);
+
+        // Iniciar timer
+        resetarTimer();
+    </script>
+
+        <!-- Rodapé adicionado -->
+    <footer id="rodape">
+        <div class="container-rodape">
+            <p >&copy; 2025 Cuide+. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,407 @@
+/* Estilos gerais melhorados para acessibilidade */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    margin: 0;
+    background-color: #f8f9fa;
+    line-height: 1.6;
+    color: #333;
+    font-size: 18px;
+}
+
+/* Cabeçalho melhorado */
+#cabecalho {
+    background-color: #295bbe;
+    padding: 25px 20px;
+    text-align: center;
+    color: #fff;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+/* Conteúdo principal melhorado */
+#principal {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 20px;
+    min-height: calc(100vh - 160px);
+}
+
+/* Container do GPS */
+.gps-container {
+    width: 100%;
+    max-width: 1000px;
+}
+
+/* Título da página */
+.titulo-pagina {
+    color: #295bbe;
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 32px;
+    font-weight: 600;
+}
+
+/* Controles GPS */
+.controles-gps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.botao-gps {
+    background: #295bbe;
+    color: white;
+    border: none;
+    border-radius: 15px;
+    padding: 20px 15px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    text-align: center;
+}
+
+.botao-gps:hover {
+    background: #1e4a9e;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(41, 91, 190, 0.4);
+}
+
+.icone-gps {
+    font-size: 24px;
+}
+
+/* Container do Mapa */
+.mapa-container {
+    position: relative;
+    margin-bottom: 30px;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+}
+
+.mapa {
+    width: 100%;
+    height: 400px;
+    border: none;
+}
+
+.status-mapa {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(41, 91, 190, 0.9);
+    color: white;
+    padding: 10px 15px;
+    font-size: 14px;
+    text-align: center;
+}
+
+/* Informações de Localização */
+.info-localizacao {
+    background: white;
+    border-radius: 15px;
+    padding: 25px;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.titulo-secao {
+    color: #2c3e50;
+    font-size: 24px;
+    margin-bottom: 20px;
+    font-weight: 600;
+    border-bottom: 3px solid #295bbe;
+    padding-bottom: 10px;
+}
+
+.dados-localizacao {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 15px;
+}
+
+.dado-item {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.dado-item label {
+    font-weight: 600;
+    color: #555;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.dado-item span {
+    font-size: 16px;
+    color: #333;
+    padding: 8px 12px;
+    background: #f8f9fa;
+    border-radius: 8px;
+    border: 1px solid #e9ecef;
+}
+
+/* Locais Próximos */
+.locais-proximos {
+    background: white;
+    border-radius: 15px;
+    padding: 25px;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.lista-locais {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.local-vazio {
+    text-align: center;
+    padding: 40px 20px;
+    color: #666;
+    font-style: italic;
+}
+
+.local-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    background: #f8f9fa;
+    border-radius: 10px;
+    border-left: 4px solid #295bbe;
+    transition: all 0.3s ease;
+}
+
+.local-item:hover {
+    background: #e9ecef;
+    transform: translateX(5px);
+}
+
+.local-info h4 {
+    color: #2c3e50;
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.local-info p {
+    color: #666;
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.local-distancia {
+    background: #295bbe;
+    color: white;
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.local-acoes {
+    display: flex;
+    gap: 10px;
+}
+
+.botao-local {
+    background: #295bbe;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.botao-local:hover {
+    background: #1e4a9e;
+    transform: scale(1.1);
+}
+
+/* Botão Voltar Fixo */
+.botao-voltar-fixo {
+    position: fixed;
+    top: 150px;
+    left: 20px;
+    z-index: 1000;
+}
+
+.botao-voltar {
+    background: #295bbe;
+    color: white;
+    border: none;
+    border-radius: 25px;
+    padding: 15px 20px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 4px 20px rgba(41, 91, 190, 0.4);
+    backdrop-filter: blur(10px);
+    border: 2px solid white;
+}
+
+.botao-voltar:hover {
+    background: #1e4a9e;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 25px rgba(41, 91, 190, 0.6);
+}
+
+.icone-voltar {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+/* Logo */
+.logo {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    margin: 0 auto;
+    display: block;
+    border: 3px solid white;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+/* Design responsivo */
+@media (max-width: 768px) {
+    .controles-gps {
+        grid-template-columns: 1fr 1fr;
+    }
+    
+    .dados-localizacao {
+        grid-template-columns: 1fr;
+    }
+    
+    .local-item {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+    
+    .local-acoes {
+        justify-content: center;
+    }
+    
+    .botao-voltar-fixo {
+        top: 140px;
+        left: 10px;
+        right: 10px;
+        text-align: center;
+    }
+    
+    .botao-voltar {
+        width: auto;
+        display: inline-flex;
+        padding: 12px 18px;
+        font-size: 15px;
+    }
+    
+    .mapa {
+        height: 300px;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        font-size: 16px;
+    }
+    
+    .gps-container {
+        padding: 0 10px;
+    }
+    
+    .controles-gps {
+        grid-template-columns: 1fr;
+    }
+    
+    .botao-gps {
+        padding: 16px;
+        font-size: 15px;
+    }
+    
+    .titulo-pagina {
+        font-size: 28px;
+    }
+    
+    .titulo-secao {
+        font-size: 20px;
+    }
+    
+    .botao-voltar-fixo {
+        top: 130px;
+    }
+    
+    .botao-voltar {
+        padding: 10px 15px;
+        font-size: 14px;
+    }
+    
+    .icone-voltar {
+        font-size: 16px;
+    }
+    
+    #principal {
+        padding: 30px 15px;
+    }
+}
+
+/* Barra de rolagem personalizada */
+.lista-locais::-webkit-scrollbar {
+    width: 8px;
+}
+
+.lista-locais::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 4px;
+}
+
+.lista-locais::-webkit-scrollbar-thumb {
+    background: #295bbe;
+    border-radius: 4px;
+}
+
+.lista-locais::-webkit-scrollbar-thumb:hover {
+    background: #1e4a9e;
+}
+
+.container-rodape {
+    text-align: center;
+    font-size: 15px;
+}
+
+#rodape {
+    background-color: #295bbe;
+    padding: 12px 20px;
+    text-align: center;
+    color: #fff;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}

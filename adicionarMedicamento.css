@@ -1,0 +1,429 @@
+/* Estilos gerais melhorados para acessibilidade */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    margin: 0;
+    background-color: #f8f9fa;
+    line-height: 1.6;
+    color: #333;
+    font-size: 18px;
+}
+
+/* Cabeçalho melhorado */
+#cabecalho {
+    background-color: #295bbe;
+    padding: 25px 20px;
+    text-align: center;
+    color: #fff;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+/* Botão Voltar Fixo */
+.botao-voltar-fixo {
+    position: fixed;
+    top: 150px;
+    left: 20px;
+    z-index: 1000;
+}
+
+
+.botao-voltar {
+    background: #295bbe;
+    color: white;
+    border: none;
+    border-radius: 25px;
+    padding: 15px 20px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 4px 20px rgba(41, 91, 190, 0.4);
+    backdrop-filter: blur(10px);
+    border: 2px solid white;
+}
+
+
+.botao-voltar:hover {
+    background: #1e4a9e;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 25px rgba(41, 91, 190, 0.6);
+}
+
+
+.icone-voltar {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+/* Conteúdo principal melhorado */
+#principal {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 20px;
+    min-height: calc(100vh - 160px);
+}
+
+/* Container do formulário */
+.formulario-container {
+    width: 100%;
+    max-width: 800px;
+}
+
+/* Título da página */
+.titulo-pagina {
+    color: #295bbe;
+    text-align: center;
+    margin-bottom: 40px;
+    font-size: 32px;
+    font-weight: 600;
+}
+
+/* Formulário */
+.formulario-medicamento {
+    background: white;
+    border-radius: 15px;
+    padding: 40px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+}
+
+/* Seções do formulário */
+.secao-formulario {
+    margin-bottom: 40px;
+    padding-bottom: 30px;
+    border-bottom: 2px solid #e9ecef;
+}
+
+.secao-formulario:last-of-type {
+    border-bottom: none;
+    margin-bottom: 30px;
+}
+
+.titulo-secao {
+    color: #2c3e50;
+    font-size: 24px;
+    margin-bottom: 25px;
+    font-weight: 600;
+    padding-bottom: 10px;
+    border-bottom: 3px solid #295bbe;
+}
+
+/* Campos do formulário */
+.campo-grupo {
+    margin-bottom: 25px;
+}
+
+.campo-label {
+    display: block;
+    font-weight: 600;
+    color: #2c3e50;
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.campo-label::after {
+    content: " *";
+    color: #dc3545;
+    opacity: 0;
+}
+
+.campo-label[for]:has(+ .campo-input:required)::after,
+.campo-label[for]:has(+ select:required)::after {
+    opacity: 1;
+}
+
+.campo-input, .campo-textarea {
+    width: 100%;
+    padding: 18px;
+    border: 2px solid #ddd;
+    border-radius: 10px;
+    font-size: 18px;
+    background-color: #fafafa;
+    transition: all 0.3s ease;
+    font-family: 'Arial', sans-serif;
+}
+
+.campo-textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+.campo-input:focus, .campo-textarea:focus {
+    outline: none;
+    border-color: #295bbe;
+    background-color: white;
+    box-shadow: 0 0 0 3px rgba(41, 91, 190, 0.1);
+}
+
+.campo-input::placeholder {
+    color: #999;
+    font-size: 16px;
+}
+
+/* Layout de duas colunas */
+.duas-colunas {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+/* Horários */
+.horarios-container {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.horario-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+    min-width: 150px;
+}
+
+.periodo-dia {
+    font-size: 16px;
+    color: #666;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+/* Checkboxes personalizados */
+.campo-checkbox {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    font-size: 18px;
+    color: #333;
+    margin-bottom: 15px;
+}
+
+.campo-checkbox input {
+    display: none;
+}
+
+.checkmark {
+    width: 28px;
+    height: 28px;
+    border: 2px solid #ddd;
+    border-radius: 5px;
+    margin-right: 15px;
+    position: relative;
+    transition: all 0.3s ease;
+    background: #fafafa;
+}
+
+.campo-checkbox input:checked + .checkmark {
+    background: #295bbe;
+    border-color: #295bbe;
+}
+
+.campo-checkbox input:checked + .checkmark::after {
+    content: "✓";
+    position: absolute;
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.campo-checkbox:hover .checkmark {
+    border-color: #295bbe;
+}
+
+/* Texto de ajuda */
+.texto-ajuda {
+    display: block;
+    font-size: 16px;
+    color: #666;
+    margin-top: 8px;
+    font-style: italic;
+}
+
+/* Botões de ação */
+.botoes-acao {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    margin-top: 40px;
+    flex-wrap: wrap;
+}
+
+.botao {
+    background-color: #295bbe;
+    color: #fff;
+    border: none;
+    padding: 18px 30px;
+    font-size: 20px;
+    cursor: pointer;
+    border-radius: 50px;
+    box-shadow: 0px 4px 15px rgba(41, 91, 190, 0.3);
+    font-weight: 600;
+    transition: all 0.3s ease;
+    min-width: 200px;
+    text-align: center;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.botao:hover {
+    background-color: #1e4a9e;
+    transform: translateY(-2px);
+    box-shadow: 0px 6px 20px rgba(41, 91, 190, 0.4);
+}
+
+.botao:active {
+    transform: translateY(0);
+}
+
+.botao-secundario {
+    background-color: #6c757d;
+    box-shadow: 0px 4px 15px rgba(108, 117, 125, 0.3);
+}
+
+.botao-secundario:hover {
+    background-color: #5a6268;
+}
+
+.icone-botao {
+    font-size: 20px;
+}
+
+/* Logo */
+.logo {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    margin: 0 auto;
+    display: block;
+    border: 3px solid white;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+/* Estados de validação */
+.campo-input:invalid {
+    border-color: #dc3545;
+}
+
+.campo-input:valid {
+    border-color: #28a745;
+}
+
+/* Design responsivo */
+@media (max-width: 768px) {
+    .formulario-medicamento {
+        padding: 30px 20px;
+    }
+    
+    .duas-colunas {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+    
+    .horarios-container {
+        flex-direction: column;
+    }
+    
+    .horario-item {
+        min-width: auto;
+    }
+    
+    .botoes-acao {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .botao {
+        width: 100%;
+        max-width: 300px;
+    }
+    
+    .titulo-pagina {
+        font-size: 28px;
+    }
+    
+    .titulo-secao {
+        font-size: 22px;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        font-size: 16px;
+    }
+    
+    .formulario-container {
+        padding: 0 10px;
+    }
+    
+    .campo-input, .campo-textarea {
+        padding: 16px;
+        font-size: 16px;
+    }
+    
+    .campo-label {
+        font-size: 17px;
+    }
+    
+    .checkmark {
+        width: 24px;
+        height: 24px;
+    }
+    
+    .botao {
+        padding: 16px 25px;
+        font-size: 18px;
+        min-width: auto;
+    }
+    
+    #principal {
+        padding: 30px 15px;
+    }
+}
+
+/* Animações suaves */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.formulario-medicamento {
+    animation: fadeIn 0.5s ease-out;
+}
+
+.secao-formulario {
+    animation: fadeIn 0.5s ease-out;
+}
+
+.container-rodape{
+
+
+    text-align: center;
+    font-size: 15px;
+}
+#rodape {
+        background-color: #295bbe;
+    padding: 12px 20px; /* Espaçamento aumentado */
+    text-align: center;
+    color: #fff;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}

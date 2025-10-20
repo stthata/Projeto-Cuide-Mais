@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Perfil - Cuide+</title>
+    <link rel="stylesheet" href="meuPerfil.css">
+    <!-- Adicionando ícones do Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>  
+    <header id="cabecalho">
+        <div class="container-cabecalho">
+            <img src="cuideMais.jpeg" class="logo" alt="Logo Cuide+">
+
+        </div>
+    </header>
+    
+    <!-- Botão Fixo para Voltar -->
+    <div class="botao-voltar-fixo">
+        <button class="botao-voltar" onclick="window.location.href='inicio.html'">
+            <span class="icone-voltar">←</span>
+            Voltar para Início
+        </button>
+    </div>
+
+    <main id="principal">
+        <div class="perfil-container">
+            <div class="perfil-header">
+                <h1 class="titulo-pagina">
+                    <i class="fas fa-user icone-titulo"></i>
+                    Meu Perfil
+                </h1>
+                
+                <!-- Foto e informações básicas -->
+                <div class="perfil-info-topo">
+                    <div class="foto-perfil-container">
+                        <div class="foto-perfil">
+                            <img src="idosa.jpg" alt="Foto do perfil" class="foto-usuario">
+                            <div class="overlay-foto">
+                                <i class="fas fa-camera"></i>
+                            </div>
+                        </div>
+                        <button class="botao-alterar-foto">
+                            <i class="fas fa-sync-alt"></i>
+                            Alterar Foto
+                        </button>
+                    </div>
+                    <div class="info-basica">
+                        <h2 class="nome-usuario">Maria da Silva</h2>
+                        <p class="email-usuario">
+                            <i class="fas fa-envelope"></i>
+                            maria.silva@email.com
+                        </p>
+                        <p class="membro-desde">
+                            <i class="fas fa-calendar-alt"></i>
+                            Membro desde: Janeiro 2024
+                        </p>
+                        <div class="status-perfil">
+                            <span class="status-badge ativo">
+                                <i class="fas fa-circle"></i>
+                                Perfil Ativo
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Informações pessoais -->
+            <div class="secao-perfil">
+                <div class="cabecalho-secao">
+                    <i class="fas fa-id-card icone-secao"></i>
+                    <h3 class="titulo-secao">Informações Pessoais</h3>
+                </div>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="info-content">
+                            <label class="info-label">Nome Completo</label>
+                            <p class="info-valor">Maria da Silva</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <i class="fas fa-birthday-cake"></i>
+                        </div>
+                        <div class="info-content">
+                            <label class="info-label">Data de Nascimento</label>
+                            <p class="info-valor">15/03/1958</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div class="info-content">
+                            <label class="info-label">Telefone</label>
+                            <p class="info-valor">(11) 99999-9999</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <i class="fas fa-id-card"></i>
+                        </div>
+                        <div class="info-content">
+                            <label class="info-label">CPF</label>
+                            <p class="info-valor">123.456.789-00</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Estatísticas de uso -->
+            <div class="secao-perfil">
+                <div class="cabecalho-secao">
+                    <i class="fas fa-chart-line icone-secao"></i>
+                    <h3 class="titulo-secao">Estatísticas do Cuide+</h3>
+                </div>
+                <div class="estatisticas-grid">
+                    <div class="estatistica-item">
+                        <div class="estatistica-icon">
+                            <i class="fas fa-calendar-check"></i>
+                        </div>
+                        <div class="estatistica-numero">45</div>
+                        <div class="estatistica-label">Dias de Uso</div>
+                    </div>
+                    <div class="estatistica-item">
+                        <div class="estatistica-icon">
+                            <i class="fas fa-stethoscope"></i>
+                        </div>
+                        <div class="estatistica-numero">12</div>
+                        <div class="estatistica-label">Consultas</div>
+                    </div>
+                    <div class="estatistica-item">
+                        <div class="estatistica-icon">
+                            <i class="fas fa-bell"></i>
+                        </div>
+                        <div class="estatistica-numero">8</div>
+                        <div class="estatistica-label">Lembretes</div>
+                    </div>
+                    <div class="estatistica-item">
+                        <div class="estatistica-icon">
+                            <i class="fas fa-pills"></i>
+                        </div>
+                        <div class="estatistica-numero">15</div>
+                        <div class="estatistica-label">Medicamentos</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Preferências -->
+            <div class="secao-perfil">
+                <div class="cabecalho-secao">
+                    <i class="fas fa-sliders-h icone-secao"></i>
+                    <h3 class="titulo-secao">Preferências e Configurações</h3>
+                </div>
+                <div class="preferencias-list">
+                    <div class="preferencia-item">
+                        <div class="preferencia-info">
+                            <i class="fas fa-envelope preferencia-icon"></i>
+                            <div class="preferencia-content">
+                                <span class="preferencia-texto">Notificações por Email</span>
+                                <span class="preferencia-desc">Receba alertas importantes</span>
+                            </div>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <div class="preferencia-item">
+                        <div class="preferencia-info">
+                            <i class="fas fa-sms preferencia-icon"></i>
+                            <div class="preferencia-content">
+                                <span class="preferencia-texto">Lembretes por SMS</span>
+                                <span class="preferencia-desc">Lembretes no celular</span>
+                            </div>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <div class="preferencia-item">
+                        <div class="preferencia-info">
+                            <i class="fas fa-eye preferencia-icon"></i>
+                            <div class="preferencia-content">
+                                <span class="preferencia-texto">Modo de Alto Contraste</span>
+                                <span class="preferencia-desc">Melhor visibilidade</span>
+                            </div>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <div class="preferencia-item">
+                        <div class="preferencia-info">
+                            <i class="fas fa-text-height preferencia-icon"></i>
+                            <div class="preferencia-content">
+                                <span class="preferencia-texto">Fonte Ampliada</span>
+                                <span class="preferencia-desc">Texto maior</span>
+                            </div>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Botões de ação -->
+            <div class="botoes-acao">
+                <button class="botao botao-primario">
+                    <i class="fas fa-edit"></i>
+                    Editar Perfil
+                </button>
+                <button class="botao botao-secundario">
+                    <i class="fas fa-lock"></i>
+                    Alterar Senha
+                </button>
+                <button class="botao botao-aviso">
+                    <i class="fas fa-download"></i>
+                    Exportar Dados
+                </button>
+            </div>
+
+            <!-- Informações de suporte -->
+            <div class="suporte-info">
+                <div class="suporte-content">
+                    <i class="fas fa-life-ring icone-suporte"></i>
+                    <div class="suporte-texto">
+                        <p class="texto-suporte">Precisa de ajuda?</p>
+                        <a href="#" class="link-suporte">Fale com nosso suporte <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Rodapé adicionado -->
+    <footer id="rodape">
+        <div class="container-rodape">
+            <p>&copy; 2025 Cuide+. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Localização - Cuide+</title>
+    <link rel="stylesheet" href="gps.css">
+</head>
+<body>
+    <header id="cabecalho">
+        <img src="cuideMais.jpeg" class="logo" alt="Logo Cuide+">
+    </header>
+    
+    <!-- Botão Fixo para Voltar -->
+    <div class="botao-voltar-fixo">
+        <button class="botao-voltar" onclick="window.location.href='inicio.html'">
+            <span class="icone-voltar">←</span>
+            Voltar para Início
+        </button>
+    </div>
+
+    <main id="principal">
+        <div class="gps-container">
+            <h1 class="titulo-pagina">Localização e Mapas</h1>
+            
+            <!-- Controles de Localização -->
+            <div class="controles-gps">
+                <button class="botao-gps" onclick="obterLocalizacao()">
+                    <span class="icone-gps">📍</span>
+                    Minha Localização Atual
+                </button>
+                
+                <button class="botao-gps" onclick="procurarHospitais()">
+                    <span class="icone-gps">🏥</span>
+                    Hospitais Próximos
+                </button>
+                
+                <button class="botao-gps" onclick="procurarFarmacias()">
+                    <span class="icone-gps">💊</span>
+                    Farmácias Próximas
+                </button>
+                
+                <button class="botao-gps" onclick="compartilharLocalizacao()">
+                    <span class="icone-gps">📤</span>
+                    Compartilhar Localização
+                </button>
+            </div>
+
+            <!-- Mapa Google Maps -->
+            <div class="mapa-container">
+                <div id="map" class="mapa"></div>
+                <div class="status-mapa">
+                    <span id="status-texto">Carregando mapa...</span>
+                </div>
+            </div>
+
+            <!-- Informações de Localização -->
+            <div class="info-localizacao">
+                <h2 class="titulo-secao">Informações da Localização</h2>
+                <div class="dados-localizacao">
+                    <div class="dado-item">
+                        <label>Satélite:</label>
+                        <span id="satelite">-</span>
+                    </div>
+                    <div class="dado-item">
+                        <label>Latitude:</label>
+                        <span id="latitude">-</span>
+                    </div>
+                    <div class="dado-item">
+                        <label>Longitude:</label>
+                        <span id="longitude">-</span>
+                    </div>
+                    <div class="dado-item">
+                        <label>Data e Hora:</label>
+                        <span id="data-hora">-</span>
+                    </div>
+                    <div class="dado-item">
+                        <label>Frequência:</label>
+                        <span id="frequencia">-</span>
+                    </div>
+                    <div class="dado-item">
+                        <label>Queda:</label>
+                        <span id="queda">-</span>
+                    </div>
+                    <div class="dado-item">
+                        <label>Queda Confirm:</label>
+                        <span id="queda_confirm">-</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Locais de Emergência Próximos -->
+            <div class="locais-proximos">
+                <h2 class="titulo-secao">Locais de Saúde Próximos</h2>
+                <div id="lista-locais" class="lista-locais">
+                    <div class="local-vazio">
+                        <p>Clique em "Hospitais Próximos" ou "Farmácias Próximas" para ver os locais</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- API do Google Maps -->
+    <script src="https://maps.googleapis.com/maps/api/js?key=SUA_CHAVE_API&libraries=places"></script>
+    <script>
+        let mapa;
+        let marcadorUsuario;
+        let servicoPlaces;
+        let direcoesService;
+        let direcoesRenderer;
+        let ultimaAtualizacao;
+        let contadorAtualizacoes = 0;
+
+        // Inicializar o mapa quando a página carregar
+        function inicializarMapa() {
+            // Coordenadas padrão (Centro de São Paulo)
+            const centroPadrao = { lat: -23.5505, lng: -46.6333 };
+            
+            mapa = new google.maps.Map(document.getElementById('map'), {
+                center: centroPadrao,
+                zoom: 12,
+                styles: [
+                    {
+                        "featureType": "all",
+                        "elementType": "geometry.fill",
+                        "stylers": [{ "weight": "2.00" }]
+                    },
+                    {
+                        "featureType": "all",
+                        "elementType": "geometry.stroke",
+                        "stylers": [{ "color": "#9c9c9c" }]
+                    },
+                    {
+                        "featureType": "all",
+                        "elementType": "labels.text",
+                        "stylers": [{ "visibility": "on" }]
+                    },
+                    {
+                        "featureType": "landscape",
+                        "elementType": "all",
+                        "stylers": [{ "color": "#f2f2f2" }]
+                    },
+                    {
+                        "featureType": "landscape",
+                        "elementType": "geometry.fill",
+                        "stylers": [{ "color": "#ffffff" }]
+                    },
+                    {
+                        "featureType": "poi",
+                        "elementType": "all",
+                        "stylers": [{ "visibility": "simplified" }]
+                    },
+                    {
+                        "featureType": "road",
+                        "elementType": "all",
+                        "stylers": [{ "saturation": -100 }, { "lightness": 45 }]
+                    },
+                    {
+                        "featureType": "road",
+                        "elementType": "geometry.fill",
+                        "stylers": [{ "color": "#eeeeee" }]
+                    },
+                    {
+                        "featureType": "road",
+                        "elementType": "labels.text.fill",
+                        "stylers": [{ "color": "#7b7b7b" }]
+                    },
+                    {
+                        "featureType": "road",
+                        "elementType": "labels.text.stroke",
+                        "stylers": [{ "color": "#ffffff" }]
+                    },
+                    {
+                        "featureType": "road.highway",
+                        "elementType": "all",
+                        "stylers": [{ "visibility": "simplified" }]
+                    },
+                    {
+                        "featureType": "road.arterial",
+                        "elementType": "labels.icon",
+                        "stylers": [{ "visibility": "off" }]
+                    },
+                    {
+                        "featureType": "transit",
+                        "elementType": "all",
+                        "stylers": [{ "visibility": "off" }]
+                    },
+                    {
+                        "featureType": "water",
+                        "elementType": "all",
+                        "stylers": [{ "color": "#46bcec" }, { "visibility": "on" }]
+                    }
+                ]
+            });
+
+            servicoPlaces = new google.maps.places.PlacesService(mapa);
+            direcoesService = new google.maps.DirectionsService();
+            direcoesRenderer = new google.maps.DirectionsRenderer();
+            direcoesRenderer.setMap(mapa);
+
+            // Inicializar dados
+            atualizarDadosIniciais();
+            atualizarStatus('Mapa carregado. Clique em "Minha Localização Atual" para começar.');
+        }
+
+        // Atualizar dados iniciais
+        function atualizarDadosIniciais() {
+            document.getElementById('satelite').textContent = 'GPS';
+            document.getElementById('latitude').textContent = '-';
+            document.getElementById('longitude').textContent = '-';
+            document.getElementById('data-hora').textContent = '-';
+            document.getElementById('frequencia').textContent = '0 Hz';
+            document.getElementById('queda').textContent = 'Não';
+            document.getElementById('queda_confirm').textContent = 'Não';
+        }
+
+        // Obter localização do usuário
+        function obterLocalizacao() {
+            atualizarStatus('Obtendo sua localização...');
+            
+            if (!navigator.geolocation) {
+                atualizarStatus('Geolocalização não suportada pelo navegador.');
+                return;
+            }
+
+            navigator.geolocation.getCurrentPosition(
+                function(posicao) {
+                    const lat = posicao.coords.latitude;
+                    const lng = posicao.coords.longitude;
+                    const precisao = posicao.coords.accuracy;
+                    const altitude = posicao.coords.altitude;
+                    const velocidade = posicao.coords.speed;
+                    
+                    // Atualizar contador e frequência
+                    contadorAtualizacoes++;
+                    const agora = new Date();
+                    ultimaAtualizacao = agora;
+                    
+                    // Calcular frequência baseada no tempo entre atualizações
+                    let frequencia = '1 Hz';
+                    if (contadorAtualizacoes > 1) {
+                        frequencia = calcularFrequencia();
+                    }
+                    
+                    // Atualizar mapa
+                    const localizacao = new google.maps.LatLng(lat, lng);
+                    mapa.setCenter(localizacao);
+                    mapa.setZoom(15);
+                    
+                    // Adicionar/atualizar marcador
+                    if (marcadorUsuario) {
+                        marcadorUsuario.setPosition(localizacao);
+                    } else {
+                        marcadorUsuario = new google.maps.Marker({
+                            position: localizacao,
+                            map: mapa,
+                            title: 'Sua Localização',
+                            icon: {
+                                url: 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTEyIDJDNy41ODYgMiA0IDUuNTg2IDQgMTBDNCAxNS4yNzMgOS4zNzMgMjEuNDY3IDEwLjY3OSAyMi43NzZDMTEuNDY3IDIzLjU1MiAxMi41MzMgMjMuNTUyIDEzLjMyMSAyMi43NzZDMTQuNjI3IDIxLjQ2NyAyMCAxNS4yNzMgMjAgMTBDMjAgNS41ODYgMTYuNDE0IDIgMTIgMloiIGZpbGw9IiMyOTVCMkUiLz4KPHBhdGggZD0iTTEyIDEzQzEzLjY1NjkgMTMgMTUgMTEuNjU2OSAxNSAxMEMxNSA4LjM0MzE1IDEzLjY1NjkgNyAxMiA3QzEwLjM0MzEgNyA5IDguMzQzMTUgOSAxMEM5IDExLjY1NjkgMTAuMzQzMSAxMyAxMiAxM1oiIGZpbGw9IndoaXRlIi8+Cjwvc3ZnPgo=',
+                                scaledSize: new google.maps.Size(40, 40),
+                                anchor: new google.maps.Point(20, 20)
+                            }
+                        });
+                    }
+
+                    // Atualizar informações com os novos campos
+                    document.getElementById('satelite').textContent = 'GPS Ativo';
+                    document.getElementById('latitude').textContent = lat.toFixed(6) + '°';
+                    document.getElementById('longitude').textContent = lng.toFixed(6) + '°';
+                    document.getElementById('data-hora').textContent = agora.toLocaleString('pt-BR');
+                    document.getElementById('frequencia').textContent = frequencia;
+                    
+                    // Simular detecção de queda (para demonstração)
+                    const quedaDetectada = simularQueda(velocidade);
+                    document.getElementById('queda').textContent = quedaDetectada ? 'Sim' : 'Não';
+                    document.getElementById('queda_confirm').textContent = quedaDetectada ? 'Confirmada' : 'Não';
+                    
+                    // Obter endereço
+                    obterEndereco(lat, lng);
+                    atualizarStatus('Localização obtida com sucesso!');
+                },
+                function(erro) {
+                    let mensagemErro = 'Erro ao obter localização: ';
+                    switch(erro.code) {
+                        case erro.PERMISSION_DENIED:
+                            mensagemErro += 'Permissão negada.';
+                            break;
+                        case erro.POSITION_UNAVAILABLE:
+                            mensagemErro += 'Localização indisponível.';
+                            break;
+                        case erro.TIMEOUT:
+                            mensagemErro += 'Tempo esgotado.';
+                            break;
+                        default:
+                            mensagemErro += 'Erro desconhecido.';
+                    }
+                    atualizarStatus(mensagemErro);
+                    
+                    // Atualizar campos com valores de erro
+                    document.getElementById('satelite').textContent = 'GPS Inativo';
+                    document.getElementById('queda').textContent = 'Erro';
+                    document.getElementById('queda_confirm').textContent = 'Erro';
+                },
+                {
+                    enableHighAccuracy: true,
+                    timeout: 10000,
+                    maximumAge: 60000
+                }
+            );
+        }
+
+        // Simular detecção de queda (função de exemplo)
+        function simularQueda(velocidade) {
+            // Simulação simples baseada em velocidade abrupta
+            if (velocidade !== null && velocidade > 5) {
+                return Math.random() > 0.7; // 30% de chance de detectar queda quando velocidade > 5m/s
+            }
+            return false;
+        }
+
+        // Calcular frequência de atualização
+        function calcularFrequencia() {
+            if (!ultimaAtualizacao) return '1 Hz';
+            
+            const agora = new Date();
+            const diferencaMs = agora - ultimaAtualizacao;
+            const frequenciaHz = 1000 / diferencaMs;
+            
+            return frequenciaHz.toFixed(1) + ' Hz';
+        }
+
+        // Obter endereço a partir das coordenadas
+        function obterEndereco(lat, lng) {
+            const geocoder = new google.maps.Geocoder();
+            const latlng = { lat: lat, lng: lng };
+            
+            geocoder.geocode({ location: latlng }, function(results, status) {
+                if (status === 'OK') {
+                    if (results[0]) {
+                        // Endereço já não é mais exibido, mas mantemos a função para possíveis usos futuros
+                        console.log('Endereço encontrado:', results[0].formatted_address);
+                    }
+                }
+            });
+        }
+
+        // Procurar hospitais próximos
+        function procurarHospitais() {
+            if (!marcadorUsuario) {
+                alert('Primeiro obtenha sua localização atual.');
+                return;
+            }
+
+            const request = {
+                location: marcadorUsuario.getPosition(),
+                radius: 5000, // 5km
+                type: 'hospital'
+            };
+
+            servicoPlaces.nearbySearch(request, function(results, status) {
+                if (status === google.maps.places.PlacesServiceStatus.OK) {
+                    exibirLocais(results, 'hospital');
+                    atualizarStatus(`${results.length} hospitais encontrados próximos a você.`);
+                } else {
+                    atualizarStatus('Nenhum hospital encontrado na área.');
+                }
+            });
+        }
+
+        // Procurar farmácias próximas
+        function procurarFarmacias() {
+            if (!marcadorUsuario) {
+                alert('Primeiro obtenha sua localização atual.');
+                return;
+            }
+
+            const request = {
+                location: marcadorUsuario.getPosition(),
+                radius: 3000, // 3km
+                type: 'pharmacy'
+            };
+
+            servicoPlaces.nearbySearch(request, function(results, status) {
+                if (status === google.maps.places.PlacesServiceStatus.OK) {
+                    exibirLocais(results, 'pharmacy');
+                    atualizarStatus(`${results.length} farmácias encontradas próximas a você.`);
+                } else {
+                    atualizarStatus('Nenhuma farmácia encontrada na área.');
+                }
+            });
+        }
+
+        // Exibir locais na lista
+        function exibirLocais(locais, tipo) {
+            const lista = document.getElementById('lista-locais');
+            lista.innerHTML = '';
+
+            locais.slice(0, 10).forEach(local => {
+                const item = document.createElement('div');
+                item.className = 'local-item';
+                
+                const distancia = calcularDistancia(
+                    marcadorUsuario.getPosition().lat(),
+                    marcadorUsuario.getPosition().lng(),
+                    local.geometry.location.lat(),
+                    local.geometry.location.lng()
+                );
+
+                item.innerHTML = `
+                    <div class="local-info">
+                        <h4>${local.name}</h4>
+                        <p>${local.vicinity}</p>
+                        <span class="local-distancia">${distancia} km</span>
+                    </div>
+                    <div class="local-acoes">
+                        <button class="botao-local" onclick="mostrarNoMapa(${local.geometry.location.lat()}, ${local.geometry.location.lng()}, '${local.name.replace(/'/g, "\\'")}')">
+                            📍
+                        </button>
+                        <button class="botao-local" onclick="traçarRota(${local.geometry.location.lat()}, ${local.geometry.location.lng()})">
+                            🚗
+                        </button>
+                    </div>
+                `;
+                
+                lista.appendChild(item);
+            });
+        }
+
+        // Mostrar local no mapa
+        function mostrarNoMapa(lat, lng, nome) {
+            const localizacao = new google.maps.LatLng(lat, lng);
+            
+            new google.maps.Marker({
+                position: localizacao,
+                map: mapa,
+                title: nome,
+                animation: google.maps.Animation.BOUNCE
+            });
+            
+            mapa.setCenter(localizacao);
+            mapa.setZoom(16);
+        }
+
+        // Traçar rota para o local
+        function traçarRota(lat, lng) {
+            if (!marcadorUsuario) {
+                alert('Primeiro obtenha sua localização atual.');
+                return;
+            }
+
+            const destino = new google.maps.LatLng(lat, lng);
+            const request = {
+                origin: marcadorUsuario.getPosition(),
+                destination: destino,
+                travelMode: 'DRIVING'
+            };
+
+            direcoesService.route(request, function(result, status) {
+                if (status == 'OK') {
+                    direcoesRenderer.setDirections(result);
+                    atualizarStatus('Rota traçada com sucesso!');
+                } else {
+                    atualizarStatus('Erro ao traçar rota: ' + status);
+                }
+            });
+        }
+
+        // Compartilhar localização
+        function compartilharLocalizacao() {
+            if (!marcadorUsuario) {
+                alert('Primeiro obtenha sua localização atual.');
+                return;
+            }
+
+            const lat = marcadorUsuario.getPosition().lat();
+            const lng = marcadorUsuario.getPosition().lng();
+            const mensagem = `Minha localização atual: https://maps.google.com/?q=${lat},${lng}`;
+            
+            if (navigator.share) {
+                navigator.share({
+                    title: 'Minha Localização - Cuide+',
+                    text: mensagem
+                });
+            } else {
+                navigator.clipboard.writeText(mensagem).then(() => {
+                    alert('Localização copiada para a área de transferência!');
+                });
+            }
+        }
+
+        // Calcular distância entre dois

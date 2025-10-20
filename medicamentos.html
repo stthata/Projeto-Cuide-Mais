@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meus Medicamentos - Cuide+</title>
+    <link rel="stylesheet" href="medicamentos.css">
+</head>
+<body>
+    <header id="cabecalho">
+        <img src="cuideMais.jpeg" class="logo" alt="Logo Cuide+">
+    </header>
+    
+        <!-- Botão Fixo para Voltar -->
+    <div class="botao-voltar-fixo">
+        <button class="botao-voltar" onclick="window.location.href='inicio.html'">
+            <span class="icone-voltar">←</span>
+            Voltar para Início
+        </button>
+    </div>
+
+    <main id="principal">
+        <div class="medicamentos-container">
+            <h1 class="titulo-pagina">Meus Medicamentos</h1>
+            
+            <!-- Resumo de medicamentos -->
+            <div class="resumo-medicamentos">
+                <div class="resumo-item">
+                    <div class="resumo-numero">8</div>
+                    <div class="resumo-label">Medicamentos Ativos</div>
+                </div>
+                <div class="resumo-item">
+                    <div class="resumo-numero">3</div>
+                    <div class="resumo-label">Para Tomar Hoje</div>
+                </div>
+                <div class="resumo-item">
+                    <div class="resumo-numero">2</div>
+                    <div class="resumo-label">Próximos a Acabar</div>
+                </div>
+            </div>
+
+            <!-- Botão adicionar medicamento -->
+            <div class="adicionar-medicamento">
+                <button class="botao botao-primario botao-grande">
+                    <span class="icone-botao">+</span>
+                    Adicionar Novo Medicamento
+                </button>
+            </div>
+
+            <!-- Lista de medicamentos -->
+            <div class="secao-medicamentos">
+                <h2 class="titulo-secao">Medicamentos em Uso</h2>
+                
+                <!-- Card de medicamento 1 -->
+                <div class="card-medicamento">
+                    <div class="medicamento-header">
+                        <h3 class="medicamento-nome">Losartana 50mg</h3>
+                        <span class="medicamento-status status-ativo">Ativo</span>
+                    </div>
+                    <div class="medicamento-info">
+                        <div class="info-item">
+                            <label class="info-label">Dosagem:</label>
+                            <p class="info-valor">1 comprimido por dia</p>
+                        </div>
+                        <div class="info-item">
+                            <label class="info-label">Horário:</label>
+                            <p class="info-valor">08:00 - Manhã</p>
+                        </div>
+                        <div class="info-item">
+                            <label class="info-label">Próxima dose:</label>
+                            <p class="info-valor importante">Hoje às 08:00</p>
+                        </div>
+                        <div class="info-item">
+                            <label class="info-label">Quantidade restante:</label>
+                            <p class="info-valor alerta">12 comprimidos (6 dias)</p>
+                        </div>
+                    </div>
+                    <div class="medicamento-acoes">
+                        <button class="botao-acao tomar-agora">Tomar Agora</button>
+                        <button class="botao-acao editar">Editar</button>
+                        <button class="botao-acao historico">Histórico</button>
+                    </div>
+                </div>
+
+                <!-- Card de medicamento 2 -->
+                <div class="card-medicamento">
+                    <div class="medicamento-header">
+                        <h3 class="medicamento-nome">Sinvastatina 20mg</h3>
+                        <span class="medicamento-status status-ativo">Ativo</span>
+                    </div>
+                    <div class="medicamento-info">
+                        <div class="info-item">
+                            <label class="info-label">Dosagem:</label>
+                            <p class="info-valor">1 comprimido por dia</p>
+                        </div>
+                        <div class="info-item">
+                            <label class="info-label">Horário:</label>
+                            <p class="info-valor">22:00 - Noite</p>
+                        </div>
+                        <div class="info-item">
+                            <label class="info-label">Próxima dose:</label>
+                            <p class="info-valor importante">Hoje às 22:00</p>
+                        </div>
+                        <div class="info-item">
+                            <label class="info-label">Quantidade restante:</label>
+                            <p class="info-valor">28 comprimidos (28 dias)</p>
+                        </div>
+                    </div>
+                    <div class="medicamento-acoes">
+                        <button class="botao-acao tomar-agora">Tomar Agora</button>
+                        <button class="botao-acao editar">Editar</button>
+                        <button class="botao-acao historico">Histórico</button>
+                    </div>
+                </div>
+
+                <!-- Card de medicamento 3 -->
+                <div class="card-medicamento">
+                    <div class="medicamento-header">
+                        <h3 class="medicamento-nome">Metformina 850mg</h3>
+                        <span class="medicamento-status status-ativo">Ativo</span>
+                    </div>
+                    <div class="medicamento-info">
+                        <div class="info-item">
+                            <label class="info-label">Dosagem:</label>
+                            <p class="info-valor">2 vezes ao dia</p>
+                        </div>
+                        <div class="info-item">
+                            <label class="info-label">Horário:</label>
+                            <p class="info-valor">08:00 e 20:00</p>
+                        </div>
+                        <div class="info-item">
+                            <label class="info-label">Próxima dose:</label>
+                            <p class="info-valor importante">Hoje às 20:00</p>
+                        </div>
+                        <div class="info-item">
+                            <label class="info-label">Quantidade restante:</label>
+                            <p class="info-valor alerta">8 comprimidos (2 dias)</p>
+                        </div>
+                    </div>
+                    <div class="medicamento-acoes">
+                        <button class="botao-acao tomar-agora">Tomar Agora</button>
+                        <button class="botao-acao editar">Editar</button>
+                        <button class="botao-acao historico">Histórico</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Medicamentos pausados -->
+            <div class="secao-medicamentos">
+                <h2 class="titulo-secao">Medicamentos Pausados</h2>
+                
+                <div class="card-medicamento pausado">
+                    <div class="medicamento-header">
+                        <h3 class="medicamento-nome">Omeprazol 20mg</h3>
+                        <span class="medicamento-status status-pausado">Pausado</span>
+                    </div>
+                    <div class="medicamento-info">
+                        <div class="info-item">
+                            <label class="info-label">Motivo da pausa:</label>
+                            <p class="info-valor">Orientation médica - término do tratamento</p>
+                        </div>
+                        <div class="info-item">
+                            <label class="info-label">Data da pausa:</label>
+                            <p class="info-valor">15/02/2024</p>
+                        </div>
+                    </div>
+                    <div class="medicamento-acoes">
+                        <button class="botao-acao reativar">Reativar</button>
+                        <button class="botao-acao excluir">Excluir</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Lembretes importantes -->
+            <div class="lembretes-container">
+                <h2 class="titulo-secao">Lembretes Importantes</h2>
+                <div class="lembrete-item">
+                    <div class="lembrete-icone">💊</div>
+                    <div class="lembrete-texto">
+                        <strong>Metformina está acabando!</strong>
+                        <p>Restam apenas 8 comprimidos. Compre mais até quarta-feira.</p>
+                    </div>
+                </div>
+                <div class="lembrete-item">
+                    <div class="lembrete-icone">🩺</div>
+                    <div class="lembrete-texto">
+                        <strong>Consulta com cardiologista</strong>
+                        <p>Leve a lista de medicamentos na consulta do dia 20/03.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Botões de ação rápida -->
+            <div class="botoes-rapidos">
+                <button class="botao-rapido">
+                    <span class="icone-rapido">📋</span>
+                    Relatório de Uso
+                </button>
+                <button class="botao-rapido">
+                    <span class="icone-rapido">🖨️</span>
+                    Imprimir Lista
+                </button>
+                <button class="botao-rapido">
+                    <span class="icone-rapido">📧</span>
+                    Enviar para Médico
+                </button>
+            </div>
+        </div>
+    </main>
+            <!-- Rodapé adicionado -->
+    <footer id="rodape">
+        <div class="container-rodape">
+            <p >&copy; 2025 Cuide+. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

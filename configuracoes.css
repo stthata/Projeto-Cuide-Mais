@@ -1,0 +1,485 @@
+/* Estilos gerais melhorados para acessibilidade */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    margin: 0;
+    background-color: #f8f9fa;
+    line-height: 1.6;
+    color: #333;
+    font-size: 18px;
+}
+
+/* Cabeçalho melhorado */
+#cabecalho {
+    background-color: #295bbe;
+    padding: 25px 20px;
+    text-align: center;
+    color: #fff;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+/* Conteúdo principal melhorado */
+#principal {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 20px;
+    min-height: calc(100vh - 160px);
+}
+
+/* Container de configurações */
+.configuracoes-container {
+    width: 100%;
+    max-width: 800px;
+}
+
+/* Título da página */
+.titulo-pagina {
+    color: #295bbe;
+    text-align: center;
+    margin-bottom: 40px;
+    font-size: 32px;
+    font-weight: 600;
+}
+
+/* Seções de configuração */
+.secao-configuracao {
+    background: white;
+    border-radius: 15px;
+    padding: 30px;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.titulo-secao {
+    color: #2c3e50;
+    font-size: 24px;
+    margin-bottom: 25px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 15px;
+    border-bottom: 3px solid #295bbe;
+}
+
+.icone-secao {
+    font-size: 28px;
+}
+
+/* Itens de configuração com switch */
+.configuracao-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 20px 0;
+    border-bottom: 1px solid #e9ecef;
+}
+
+.configuracao-item:last-child {
+    border-bottom: none;
+}
+
+.configuracao-info {
+    flex-grow: 1;
+    margin-right: 20px;
+}
+
+.configuracao-titulo {
+    color: #2c3e50;
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.configuracao-descricao {
+    color: #666;
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+/* Switch personalizado */
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 68px;
+    height: 38px;
+    flex-shrink: 0;
+}
+
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #ccc;
+    transition: .4s;
+    border-radius: 34px;
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 30px;
+    width: 30px;
+    left: 4px;
+    bottom: 4px;
+    background-color: white;
+    transition: .4s;
+    border-radius: 50%;
+}
+
+input:checked + .slider {
+    background-color: #295bbe;
+}
+
+input:checked + .slider:before {
+    transform: translateX(30px);
+}
+
+/* Lista de configurações */
+.configuracao-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.item-lista {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    background: #f8f9fa;
+    border-radius: 10px;
+    border: 2px solid #e9ecef;
+    transition: all 0.3s ease;
+}
+
+.item-lista:hover {
+    border-color: #295bbe;
+    background: #f1f5fe;
+}
+
+.item-info {
+    flex-grow: 1;
+}
+
+.item-titulo {
+    color: #2c3e50;
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.item-descricao {
+    color: #666;
+    font-size: 16px;
+}
+
+.botao-editar {
+    background: #295bbe;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 25px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    min-width: 100px;
+}
+
+.botao-editar:hover {
+    background: #1e4a9e;
+    transform: translateY(-2px);
+}
+
+/* Ações de backup */
+.acoes-backup {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+}
+
+.botao-acao {
+    background: white;
+    border: 2px solid #295bbe;
+    color: #295bbe;
+    padding: 15px 20px;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+    min-width: 200px;
+    justify-content: center;
+}
+
+.botao-acao:hover {
+    background: #295bbe;
+    color: white;
+    transform: translateY(-2px);
+}
+
+.icone-acao {
+    font-size: 20px;
+}
+
+/* Botões principais */
+.botoes-principais {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 40px;
+}
+
+.botao {
+    background-color: #295bbe;
+    color: #fff;
+    border: none;
+    padding: 20px 30px;
+    font-size: 20px;
+    cursor: pointer;
+    border-radius: 50px;
+    box-shadow: 0px 4px 15px rgba(41, 91, 190, 0.3);
+    font-weight: 600;
+    transition: all 0.3s ease;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+.botao:hover {
+    background-color: #1e4a9e;
+    transform: translateY(-2px);
+    box-shadow: 0px 6px 20px rgba(41, 91, 190, 0.4);
+}
+
+.botao:active {
+    transform: translateY(0);
+}
+
+.botao-secundario {
+    background-color: #6c757d;
+    box-shadow: 0px 4px 15px rgba(108, 117, 125, 0.3);
+}
+
+.botao-secundario:hover {
+    background-color: #5a6268;
+}
+
+.botao-sair {
+    background-color: #dc3545;
+    box-shadow: 0px 4px 15px rgba(220, 53, 69, 0.3);
+}
+
+.botao-sair:hover {
+    background-color: #c82333;
+}
+
+.icone-botao {
+    font-size: 22px;
+}
+
+/* Logo */
+.logo {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    margin: 0 auto;
+    display: block;
+    border: 3px solid white;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+/* Design responsivo */
+@media (max-width: 768px) {
+    .configuracao-item {
+        flex-direction: column;
+        gap: 15px;
+        align-items: stretch;
+    }
+    
+    .configuracao-info {
+        margin-right: 0;
+    }
+    
+    .switch {
+        align-self: flex-end;
+    }
+    
+    .item-lista {
+        flex-direction: column;
+        gap: 15px;
+        align-items: stretch;
+        text-align: center;
+    }
+    
+    .acoes-backup {
+        flex-direction: column;
+    }
+    
+    .botao-acao {
+        min-width: auto;
+    }
+    
+    .secao-configuracao {
+        padding: 25px 20px;
+    }
+    
+    .titulo-pagina {
+        font-size: 28px;
+    }
+    
+    .titulo-secao {
+        font-size: 22px;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        font-size: 16px;
+    }
+    
+    .configuracoes-container {
+        padding: 0 10px;
+    }
+    
+    .configuracao-titulo {
+        font-size: 18px;
+    }
+    
+    .configuracao-descricao {
+        font-size: 15px;
+    }
+    
+    .botao {
+        padding: 18px 25px;
+        font-size: 18px;
+    }
+    
+    .botao-editar {
+        padding: 10px 16px;
+        font-size: 15px;
+        min-width: 80px;
+    }
+    
+    .switch {
+        width: 60px;
+        height: 34px;
+    }
+    
+    .slider:before {
+        height: 26px;
+        width: 26px;
+    }
+    
+    input:checked + .slider:before {
+        transform: translateX(26px);
+    }
+    
+    #principal {
+        padding: 30px 15px;
+    }
+}
+
+/* Animações */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.secao-configuracao {
+    animation: fadeInUp 0.5s ease-out;
+}
+
+/* Estados de foco para acessibilidade */
+.switch input:focus + .slider {
+    box-shadow: 0 0 0 3px rgba(41, 91, 190, 0.3);
+}
+
+.botao:focus, .botao-editar:focus, .botao-acao:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(41, 91, 190, 0.5);
+}
+
+
+/* Botão Voltar Fixo */
+.botao-voltar-fixo {
+    position: fixed;
+    top: 150px;
+    left: 20px;
+    z-index: 1000;
+}
+
+
+.botao-voltar {
+    background: #295bbe;
+    color: white;
+    border: none;
+    border-radius: 25px;
+    padding: 15px 20px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 4px 20px rgba(41, 91, 190, 0.4);
+    backdrop-filter: blur(10px);
+    border: 2px solid white;
+}
+
+
+.botao-voltar:hover {
+    background: #1e4a9e;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 25px rgba(41, 91, 190, 0.6);
+}
+
+
+.icone-voltar {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.container-rodape{
+
+
+    text-align: center;
+    font-size: 15px;
+}
+#rodape {
+        background-color: #295bbe;
+    padding: 12px 20px; /* Espaçamento aumentado */
+    text-align: center;
+    color: #fff;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}

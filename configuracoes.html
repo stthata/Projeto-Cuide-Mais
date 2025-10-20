@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configurações - Cuide+</title>
+    <link rel="stylesheet" href="configuracoes.css">
+</head>
+<body>
+    <header id="cabecalho">
+        <img src="cuideMais.jpeg" class="logo" alt="Logo Cuide+">
+    </header>
+    
+          <!-- Botão Fixo para Voltar -->
+    <div class="botao-voltar-fixo">
+        <button class="botao-voltar" onclick="window.location.href='inicio.html'">
+            <span class="icone-voltar">←</span>
+            Voltar para Início
+        </button>
+    </div>
+    <main id="principal">
+        <div class="configuracoes-container">
+            <h1 class="titulo-pagina">Configurações</h1>
+            
+            <!-- Preferências de Acessibilidade -->
+            <div class="secao-configuracao">
+                <h2 class="titulo-secao">
+                    <span class="icone-secao">👁️</span>
+                    Acessibilidade
+                </h2>
+                
+                <div class="configuracao-item">
+                    <div class="configuracao-info">
+                        <h3 class="configuracao-titulo">Modo de Alto Contraste</h3>
+                        <p class="configuracao-descricao">Aumenta o contraste das cores para melhor visualização</p>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" id="alto-contraste">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+
+                <div class="configuracao-item">
+                    <div class="configuracao-info">
+                        <h3 class="configuracao-titulo">Tamanho da Fonte Ampliada</h3>
+                        <p class="configuracao-descricao">Aumenta o tamanho de todos os textos do aplicativo</p>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" id="fonte-ampliada" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+
+                <div class="configuracao-item">
+                    <div class="configuracao-info">
+                        <h3 class="configuracao-titulo">Leitor de Tela</h3>
+                        <p class="configuracao-descricao">Ativa a compatibilidade com leitores de tela</p>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" id="leitor-tela">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Notificações -->
+            <div class="secao-configuracao">
+                <h2 class="titulo-secao">
+                    <span class="icone-secao">🔔</span>
+                    Notificações e Lembretes
+                </h2>
+                
+                <div class="configuracao-item">
+                    <div class="configuracao-info">
+                        <h3 class="configuracao-titulo">Lembretes de Medicamentos</h3>
+                        <p class="configuracao-descricao">Alertas sonoros e visuais para horários dos remédios</p>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" id="lembretes-medicamentos" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+
+                <div class="configuracao-item">
+                    <div class="configuracao-info">
+                        <h3 class="configuracao-titulo">Notificações por Email</h3>
+                        <p class="configuracao-descricao">Receba resumos e alertas no seu email</p>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" id="notificacoes-email" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+
+                <div class="configuracao-item">
+                    <div class="configuracao-info">
+                        <h3 class="configuracao-titulo">Alertas por SMS</h3>
+                        <p class="configuracao-descricao">Mensagens de texto para lembretes importantes</p>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" id="alertas-sms">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+
+                <div class="configuracao-item">
+                    <div class="configuracao-info">
+                        <h3 class="configuracao-titulo">Som de Notificação</h3>
+                        <p class="configuracao-descricao">Ativa sons para os lembretes e alertas</p>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" id="som-notificacao" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Privacidade e Segurança -->
+            <div class="secao-configuracao">
+                <h2 class="titulo-secao">
+                    <span class="icone-secao">🔒</span>
+                    Privacidade e Segurança
+                </h2>
+                
+                <div class="configuracao-item">
+                    <div class="configuracao-info">
+                        <h3 class="configuracao-titulo">Compartilhar com Familiares</h3>
+                        <p class="configuracao-descricao">Permitir que familiares acessem suas informações</p>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" id="compartilhar-familia">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+
+                <div class="configuracao-item">
+                    <div class="configuracao-info">
+                        <h3 class="configuracao-titulo">Login com Biometria</h3>
+                        <p class="configuracao-descricao">Use sua digital para acessar o aplicativo</p>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" id="login-biometria">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+
+                <div class="configuracao-item">
+                    <div class="configuracao-info">
+                        <h3 class="configuracao-titulo">Dados para Pesquisa</h3>
+                        <p class="configuracao-descricao">Contribua com dados anônimos para pesquisas médicas</p>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" id="dados-pesquisa">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Backup e Sincronização -->
+            <div class="secao-configuracao">
+                <h2 class="titulo-secao">
+                    <span class="icone-secao">☁️</span>
+                    Backup e Sincronização
+                </h2>
+                
+                <div class="configuracao-item">
+                    <div class="configuracao-info">
+                        <h3 class="configuracao-titulo">Backup Automático</h3>
+                        <p class="configuracao-descricao">Salva seus dados automaticamente na nuvem</p>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" id="backup-automatico" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+
+                <div class="configuracao-item">
+                    <div class="configuracao-info">
+                        <h3 class="configuracao-titulo">Sincronização em Tempo Real</h3>
+                        <p class="configuracao-descricao">Mantém seus dados atualizados em todos os dispositivos</p>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" id="sincronizacao-tempo-real" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+
+                <div class="acoes-backup">
+                    <button class="botao-acao backup-agora">
+                        <span class="icone-acao">💾</span>
+                        Fazer Backup Agora
+                    </button>
+                    <button class="botao-acao restaurar-backup">
+                        <span class="icone-acao">🔄</span>
+                        Restaurar Backup
+                    </button>
+                </div>
+            </div>
+
+            <!-- Configurações de Conta -->
+            <div class="secao-configuracao">
+                <h2 class="titulo-secao">
+                    <span class="icone-secao">👤</span>
+                    Conta e Perfil
+                </h2>
+                
+                <div class="configuracao-lista">
+                    <div class="item-lista">
+                        <div class="item-info">
+                            <h3 class="item-titulo">Alterar Email</h3>
+                            <p class="item-descricao">maria.silva@email.com</p>
+                        </div>
+                        <button class="botao-editar">Alterar</button>
+                    </div>
+
+                    <div class="item-lista">
+                        <div class="item-info">
+                            <h3 class="item-titulo">Alterar Senha</h3>
+                            <p class="item-descricao">Última alteração: 15/01/2024</p>
+                        </div>
+                        <button class="botao-editar">Alterar</button>
+                    </div>
+
+                    <div class="item-lista">
+                        <div class="item-info">
+                            <h3 class="item-titulo">Familiares e Cuidadores</h3>
+                            <p class="item-descricao">2 pessoas com acesso</p>
+                        </div>
+                        <button class="botao-editar">Gerenciar</button>
+                    </div>
+
+                    <div class="item-lista">
+                        <div class="item-info">
+                            <h3 class="item-titulo">Exportar Meus Dados</h3>
+                            <p class="item-descricao">Baixe todas as suas informações</p>
+                        </div>
+                        <button class="botao-editar">Exportar</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ajuda e Suporte -->
+            <div class="secao-configuracao">
+                <h2 class="titulo-secao">
+                    <span class="icone-secao">❓</span>
+                    Ajuda e Suporte
+                </h2>
+                
+                <div class="configuracao-lista">
+                    <div class="item-lista">
+                        <div class="item-info">
+                            <h3 class="item-titulo">Central de Ajuda</h3>
+                            <p class="item-descricao">Tutoriais e perguntas frequentes</p>
+                        </div>
+                        <button class="botao-editar">Acessar</button>
+                    </div>
+
+                    <div class="item-lista">
+                        <div class="item-info">
+                            <h3 class="item-titulo">Fale Conosco</h3>
+                            <p class="item-descricao">Suporte por chat, email ou telefone</p>
+                        </div>
+                        <button class="botao-editar">Contatar</button>
+                    </div>
+
+                    <div class="item-lista">
+                        <div class="item-info">
+                            <h3 class="item-titulo">Tutorial Interativo</h3>
+                            <p class="item-descricao">Aprenda a usar todos os recursos</p>
+                        </div>
+                        <button class="botao-editar">Iniciar</button>
+                    </div>
+
+                    <div class="item-lista">
+                        <div class="item-info">
+                            <h3 class="item-titulo">Sobre o Aplicativo</h3>
+                            <p class="item-descricao">Versão 2.1.0 - Cuide+</p>
+                        </div>
+                        <button class="botao-editar">Detalhes</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Botões de ação principais -->
+            <div class="botoes-principais">
+                <button class="botao botao-primario">
+                    <span class="icone-botao">💾</span>
+                    Salvar Configurações
+                </button>
+                <button class="botao botao-secundario" id="restaurar-padroes">
+                    Restaurar Padrões
+                </button>
+                <button class="botao botao-sair">
+                    <span class="icone-botao">🚪</span>
+                    Sair da Conta
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Restaurar configurações padrão
+            document.getElementById('restaurar-padroes').addEventListener('click', function() {
+                if (confirm('Tem certeza que deseja restaurar todas as configurações para os valores padrão?')) {
+                    // Reseta todos os switches para padrão
+                    const switches = document.querySelectorAll('.switch input[type="checkbox"]');
+                    switches.forEach(switchElement => {
+                        switchElement.checked = false;
+                    });
+                    
+                    // Define alguns como checked por padrão
+                    document.getElementById('fonte-ampliada').checked = true;
+                    document.getElementById('lembretes-medicamentos').checked = true;
+                    document.getElementById('notificacoes-email').checked = true;
+                    document.getElementById('som-notificacao').checked = true;
+                    document.getElementById('backup-automatico').checked = true;
+                    document.getElementById('sincronizacao-tempo-real').checked = true;
+                    
+                    alert('Configurações restauradas com sucesso!');
+                }
+            });
+
+            // Salvar configurações
+            document.querySelector('.botao-primario').addEventListener('click', function() {
+                // Simulação de salvamento
+                const switches = document.querySelectorAll('.switch input[type="checkbox"]');
+                let configuracoes = {};
+                
+                switches.forEach(switchElement => {
+                    configuracoes[switchElement.id] = switchElement.checked;
+                });
+                
+                // Aqui você enviaria as configurações para o servidor
+                console.log('Configurações salvas:', configuracoes);
+                alert('Configurações salvas com sucesso!');
+            });
+
+            // Efeito de feedback nos botões de editar
+            const botoesEditar = document.querySelectorAll('.botao-editar');
+            botoesEditar.forEach(botao => {
+                botao.addEventListener('click', function() {
+                    this.style.transform = 'scale(0.95)';
+                    setTimeout(() => {
+                        this.style.transform = 'scale(1)';
+                    }, 150);
+                });
+            });
+        });
+    </script>
+            <!-- Rodapé adicionado -->
+    <footer id="rodape">
+        <div class="container-rodape">
+            <p >&copy; 2025 Cuide+. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
